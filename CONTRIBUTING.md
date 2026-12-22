@@ -1,46 +1,33 @@
-## Contributing
+# Contributing
 
-We welcome contributions of all kinds to improve this project! Here's how you can get involved:
+Bug reports, documentation improvements and code contributions are welcome. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-1. **Fork the Repository**: Start by forking the repository to your GitHub account.
+## Development
 
-2. **Clone Your Fork**: Clone the forked repository to your local machine:
+Install Node.js 22.13 or newer and pnpm 10, then run
 
-   ```bash
-   git clone <repo_url>
-   cd repo_dir
-   ```
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-3. **Create a Branch**: Create a new branch for your feature or bug fix:
+The development server uses fictional data and local SQLite storage. See the [README](README.md) for configuration and deployment details.
 
-   ```bash
-   git checkout -b feature-name
-   ```
+## Before submitting a change
 
-4. **Make Changes**: Make your changes to the codebase. Be sure to follow existing code style and conventions.
+Run the checks relevant to the change.
 
-5. **Commit Changes**: Commit your changes with a clear and descriptive message:
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
 
-   ```bash
-   git commit -m "Add detailed description of the changes"
-   ```
+Add tests for changes to scheduling, authorization and data handling. Keep pull requests focused and describe any changes to behavior or migrations. Use conventional commit messages where practical.
 
-6. **Push Changes**: Push your changes to your fork:
+## Issues
 
-   ```bash
-   git push origin feature-name
-   ```
-
-7. **Submit a Pull Request**: Open a pull request from your branch to the main repository's branch. Include a detailed description of your changes and the problem they solve.
-
-8. **Review and Feedback**: Participate in the review process. Make any requested changes, and your contribution will be merged!
-
-### Guidelines
-
-- Ensure your code follows the existing style and conventions.
-- Include tests for any new functionality or bug fixes.
-- Write clear, concise commit messages and pull request descriptions.
-
-### Issues
-
-Feel free to report bugs or suggest enhancements by creating an issue. Be sure to include detailed information about the problem and, if possible, steps to reproduce it.
+Include reproduction steps and relevant environment details when reporting a bug. Remove personal information and credentials from logs and screenshots. Report vulnerabilities through the process in [SECURITY.md](.github/SECURITY.md).

@@ -1,26 +1,27 @@
 ---
 name: Bug report
-about: Create a report to help us improve
-title: ''
+about: Report a reproducible problem
+title: ""
 labels: bug
-assignees: ''
+assignees: ""
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**Description**
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. See error
+Describe the problem.
+
+**Steps to reproduce**
+
+Provide steps using fictional data.
 
 **Expected behavior**
-A clear and concise description of what you expected to happen.
+
+Describe what should happen.
 
 **Environment**
-- OS: [e.g. macOS 26.4.1, Windows 11, Ubuntu 24.04.4]
-- Version: [e.g. 1.0.0]
+
+Include the operating system, browser and project version when relevant.
 
 **Additional context**
-Add any other context or screenshots here.
+
+Remove credentials and personal information from logs and screenshots.
