@@ -1,0 +1,1 @@
+ALTER TABLE templates ADD COLUMN repeat_interval INTEGER NOT NULL DEFAULT 1 CHECK(repeat_interval BETWEEN 1 AND 52);

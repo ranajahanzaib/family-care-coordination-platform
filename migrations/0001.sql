@@ -1,0 +1,16 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE users(id TEXT PRIMARY KEY,email TEXT UNIQUE NOT NULL,name TEXT NOT NULL);
+CREATE TABLE sessions(token TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),expires INTEGER NOT NULL);
+CREATE TABLE tokens(token TEXT PRIMARY KEY,email TEXT NOT NULL,expires INTEGER NOT NULL,circle_id TEXT,role TEXT);
+CREATE TABLE circles(id TEXT PRIMARY KEY,name TEXT NOT NULL,demo INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE members(circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT REFERENCES users(id),role TEXT NOT NULL CHECK(role IN ('owner','coordinator','caregiver','reader')),capacity REAL,PRIMARY KEY(circle_id,user_id));
+CREATE TABLE recipients(id TEXT PRIMARY KEY,circle_id TEXT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,name TEXT NOT NULL,category TEXT NOT NULL,notes TEXT NOT NULL DEFAULT '',location TEXT NOT NULL DEFAULT '');
+CREATE TABLE templates(id TEXT PRIMARY KEY,circle_id TEXT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,recipient_id TEXT REFERENCES recipients(id),title TEXT NOT NULL,category TEXT NOT NULL,start_local TEXT NOT NULL,duration INTEGER NOT NULL,zone TEXT NOT NULL,recurrence TEXT NOT NULL,active INTEGER NOT NULL DEFAULT 1);
+CREATE TABLE shifts(id TEXT PRIMARY KEY,circle_id TEXT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,template_id TEXT REFERENCES templates(id),recipient_id TEXT REFERENCES recipients(id),title TEXT NOT NULL,category TEXT NOT NULL,starts TEXT NOT NULL,minutes INTEGER NOT NULL,location TEXT NOT NULL DEFAULT '',status TEXT NOT NULL DEFAULT 'open',assignee TEXT REFERENCES users(id),actual INTEGER,UNIQUE(template_id,starts));
+CREATE INDEX shifts_circle_start ON shifts(circle_id,starts);
+CREATE TABLE events(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,actor TEXT,kind TEXT NOT NULL,subject TEXT NOT NULL,created TEXT NOT NULL);
+CREATE TABLE requests(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,kind TEXT NOT NULL,owner TEXT NOT NULL,shift_id TEXT,target TEXT,start TEXT,end TEXT,status TEXT NOT NULL DEFAULT 'pending');
+CREATE TABLE availability(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT NOT NULL,start TEXT NOT NULL,end TEXT NOT NULL);
+CREATE TABLE notifications(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT NOT NULL,message TEXT NOT NULL,subject TEXT,read INTEGER DEFAULT 0,dedupe TEXT UNIQUE);
+CREATE TABLE ledger(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT NOT NULL,minutes INTEGER NOT NULL,date TEXT NOT NULL,category TEXT NOT NULL);
+CREATE TABLE plans(id TEXT PRIMARY KEY,circle_id TEXT REFERENCES circles(id) ON DELETE CASCADE,title TEXT NOT NULL,hours REAL NOT NULL,rate REAL NOT NULL,status TEXT NOT NULL);

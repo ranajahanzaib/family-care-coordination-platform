@@ -1,0 +1,2 @@
+CREATE TABLE delivery_attempts(id TEXT PRIMARY KEY,circle_id TEXT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id),kind TEXT NOT NULL,dedupe TEXT UNIQUE NOT NULL,status TEXT NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,created TEXT NOT NULL);
+CREATE TABLE notification_preferences(circle_id TEXT NOT NULL REFERENCES circles(id) ON DELETE CASCADE,user_id TEXT NOT NULL REFERENCES users(id),email_enabled INTEGER NOT NULL DEFAULT 0,digest_enabled INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(circle_id,user_id));
