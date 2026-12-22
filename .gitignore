@@ -69,7 +69,6 @@ yarn-error.log*
 .pub-cache
 .packages
 
-# Comment following line if you'd like to commit and push google-services.json to GitHub
 *google-services.json
 
 # Python
@@ -85,3 +84,21 @@ __pycache__/
 htmlcov/
 
 PLAN.md
+.local/
+.cloudflare/
+.wrangler/
+playwright-report/
+test-results/
+
+# Local credentials and data
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx

@@ -1,0 +1,16 @@
+{
+  "name": "default-person",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": { "not_found_handling": "single-page-application" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "default-person",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "MODE": "production" },
+}
